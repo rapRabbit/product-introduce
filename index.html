@@ -12,11 +12,56 @@
     h2 { margin: 48px 0 24px; font-size: 20px; text-align: center; }
     p { margin: 0; white-space: pre-wrap; }
     .intro { margin: 30px 0 40px; }
+    .intro-image { margin: 0 auto 40px; }
     img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
     .gallery img + img { margin-top: 14px; }
     .tip { margin-top: 48px; }
     .video-placeholder { display: flex; min-height: 210px; align-items: center; justify-content: center; padding: 20px; background: #171717; color: white; text-align: center; border-radius: 8px; }
     .video-placeholder a { color: #fff; }
+    video { display: block; width: 100%; height: auto; background: #171717; border-radius: 8px; }
+    .load-video { display: block; width: min(100%, 200px); aspect-ratio: 9 / 13; margin: 0 auto; padding: 16px; border: 0; border-radius: 12px; background: #171717 center / cover no-repeat; color: #fff; font: inherit; font-weight: 600; text-shadow: 0 1px 5px #000; cursor: pointer; }
+    .load-video[data-src$="quick-connect.mp4"] { background-image: linear-gradient(#0003, #0003), url("page-assets/quick-connect-preview.jpg"); }
+    .load-video[data-src$="app-use.mp4"] { background-image: linear-gradient(#0003, #0003), url("page-assets/software-guide-preview.jpg"); }
+    .eap-preview { margin-top: 18px; padding: 20px 16px 28px; background: #e8edff; border-radius: 18px; color: #101d35; }
+    .eap-preview + .eap-preview { margin-top: 24px; }
+    .eap-preview .demo-header { display: flex; justify-content: space-between; align-items: center; margin: -20px -16px 22px; padding: 16px; background: #f8fafc; border-radius: 18px 18px 14px 14px; font-size: 17px; font-weight: 700; }
+    .eap-preview .demo-badge { padding: 5px 10px; border-radius: 20px; background: #e9edf1; color: #506077; font-size: 12px; font-weight: 600; }
+    .eap-preview .sectionhead { margin: 18px 5px 10px; font-size: 15px; font-weight: 700; }
+    .eap-preview .sectionhead small { margin-left: 6px; color: #687283; font-size: 12px; font-weight: 500; }
+    .eap-preview .card { overflow: hidden; border: 1px solid #e3e6eb; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px #19263d0d; }
+    .eap-preview .listrow { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 12px; }
+    .eap-preview .listrow + .listrow { border-top: 1px solid #e4e6eb; }
+    .eap-preview .rowicon { display: grid; flex: 0 0 38px; height: 38px; place-items: center; border-radius: 10px; background: #edf1f7; color: #527399; font-size: 20px; font-weight: 700; }
+    .eap-preview .rowbody { flex: 1; min-width: 0; }
+    .eap-preview .listkey { font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .eap-preview .listdesc { margin-top: 3px; color: #697382; font-size: 12px; line-height: 1.4; }
+    .eap-preview .chev { color: #a5aab4; font-size: 22px; }
+    .eap-preview .highlight { position: relative; border-radius: 8px; box-shadow: inset 0 0 0 3px #ec2727; }
+    .eap-preview .card .highlight { margin: 4px; }
+    .eap-preview .demo-nav { width: max-content; margin: 22px auto 0; padding: 5px; border-radius: 30px; background: #101e38; color: #fff; font-size: 13px; font-weight: 700; }
+    .eap-preview .demo-nav span { display: inline-block; padding: 9px 14px; border-radius: 22px; }
+    .eap-preview .demo-nav .selected { background: #e7ecff; color: #101e38; }
+    .eap-preview .panelHero { margin: 6px 4px 18px; font-size: clamp(28px, 7vw, 42px); font-weight: 600; letter-spacing: -.04em; }
+    .eap-preview .service-card { padding: 18px 0 4px; background: #d9e0f2; border-radius: 18px; overflow: hidden; }
+    .eap-preview .service-enter { display: inline-block; margin: 0 16px 18px; padding: 11px 16px; border-radius: 14px; background: #4b5059; color: #fff; font-size: 14px; font-weight: 700; }
+    .eap-preview .service-row { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 16px; border-top: 1px solid #c5cde0; }
+    .eap-preview .service-row .listdesc.warning { color: #d85b5b; }
+    .eap-preview .track { position: relative; flex: 0 0 48px; height: 28px; border-radius: 20px; background: #edf0ff; }
+    .eap-preview .track::after { content: ""; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #101e38; }
+    .eap-preview .demo-status { padding: 15px 16px; color: #617087; font-size: 12px; }
+    .eap-caption { margin: 10px 2px 0; color: #5c6a80; font-size: 12px; text-align: center; }
+    .eap-carousel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .eap-carousel::-webkit-scrollbar { display: none; }
+    .eap-carousel .eap-preview { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+    .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
+    .carousel-controls button { padding: 7px 14px; border: 1px solid #aabbd1; border-radius: 20px; background: #fff9; color: #1b304e; font: inherit; cursor: pointer; }
+    .carousel-controls button:disabled { opacity: .4; cursor: default; }
+    .carousel-position { min-width: 3em; text-align: center; color: #53647c; font-size: 14px; }
+    .video-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #101218; color: #fff; }
+    .video-dialog::backdrop { background: #101218; }
+    .video-dialog[open] { display: flex; align-items: center; justify-content: center; }
+    .video-dialog video { width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+    .video-close { position: absolute; z-index: 1; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); padding: 9px 14px; border: 0; border-radius: 20px; background: #000b; color: #fff; font: inherit; cursor: pointer; }
     .links { margin: 30px 0 50px; }
     .legal { margin-top: 55px; }
     @media (max-width: 500px) { main { padding: 22px 18px 100px; font-size: 14px; } }
@@ -25,8 +70,8 @@
 <body>
 <main>
   <h1>解锁特斯拉EAP</h1>
-  <img src="page-assets/a4e46ab8e9ac1f1b.jpg" alt="开发板图片">
   <div class="intro"><p>本开发板主控采用‌ESP32-P4NRW32X‌（芯片版本为v3.x），搭载32MB PSRAM与32MB NOR Flash；硬件配置三路CAN收发器，集成CAN总线双路双向TVS/ESD保护阵列，同时自带12V/USB 5V电源自动切换电路，12V供电优先级更高，额外支持电源防反接、浪涌钳位防护。</p></div>
+  <img class="intro-image" src="https://okki-shop.oss-accelerate.aliyuncs.com/category/391888/2384/772aa73f365b62f32992e85f3b71d97c/2599f9e69166dcc0831c2cd4823467cf.jpg" alt="已连接线束的开发板">
   <section>
     <p>1. 开发板P1接口与线束连接（装车）</p><br>
     <p>脚　信号　　　接到　　　　X179插头</p>
@@ -50,14 +95,100 @@
   </section>
   <section><h2>连接端子说明</h2><img src="page-assets/f45b607564f17c53.png" alt="连接端子说明"></section>
   <section><h2>接好线束</h2><img src="page-assets/d614017c103f73c7.jpg" alt="接好线束"></section>
-  <section><h2>快接端子使用</h2><div class="video-placeholder"><a href="https://admin.jlc-code.com/pages/review/index?context=od&amp;traceCode=4xmjn7m43g1w">视频未能离线保存，打开原页面观看</a></div></section>
-  <section class="gallery"><h2>EAP启用方法</h2><img src="page-assets/4951ea08778950c6.jpg" alt="EAP启用方法，图片一"><img src="page-assets/0982c8ca316bd4e5.jpg" alt="EAP启用方法，图片二"></section>
+  <section><h2>快接端子使用</h2><button class="load-video" type="button" data-src="https://okki-shop.oss-accelerate.aliyuncs.com/category/391888/2384/65ea13bd63aaffbc011046898fdb7fda/quick-connect.mp4">▶ 点击加载并播放视频</button></section>
+  <section class="gallery">
+    <h2>EAP启用方法</h2>
+    <div class="eap-carousel" role="region" aria-label="EAP 启用方法界面轮播" tabindex="0">
+    <div class="eap-preview" role="group" aria-label="第 1 页：设置页面示意">
+      <div class="demo-header"><span>P4-CAN</span><span class="demo-badge">界面示意</span></div>
+      <div class="sectionhead">系统与维护 <small>5 项</small></div>
+      <div class="card">
+        <div class="listrow"><span class="rowicon">▣</span><div class="rowbody"><div class="listkey">固件</div><div class="listdesc">P4-CAN Universal v3.35.3</div></div><span class="chev">›</span></div>
+        <div class="listrow"><span class="rowicon">☼</span><div class="rowbody"><div class="listkey">诊断恢复</div><div class="listdesc">计数器 · 日志</div></div><span class="chev">›</span></div>
+        <div class="listrow"><span class="rowicon">↓</span><div class="rowbody"><div class="listkey">固件更新</div><div class="listdesc">安装 .bin</div></div><span class="chev">›</span></div>
+        <div class="listrow"><span class="rowicon">▣</span><div class="rowbody"><div class="listkey">CAN GPIO</div><div class="listdesc">TX / RX 引脚</div></div><span class="chev">›</span></div>
+        <div class="listrow highlight"><span class="rowicon">✧</span><div class="rowbody"><div class="listkey">服务模式</div><div class="listdesc">入口 · 封禁与 TLSSC 恢复</div></div><span class="chev">›</span></div>
+      </div>
+      <div class="sectionhead">重启与重置 <small>4 项</small></div>
+      <div class="card">
+        <div class="listrow"><span class="rowicon">⏻</span><div class="rowbody"><div class="listkey">重启</div><div class="listdesc">重启 P4-CAN</div></div><span class="chev">›</span></div>
+        <div class="listrow"><span class="rowicon">↶</span><div class="rowbody"><div class="listkey">重置功能</div><div class="listdesc">保留车辆与连接</div></div><span class="chev">›</span></div>
+        <div class="listrow"><span class="rowicon">⌘</span><div class="rowbody"><div class="listkey">重置保留 S3XY</div><div class="listdesc">保留按键配对</div></div><span class="chev">›</span></div>
+        <div class="listrow"><span class="rowicon">▤</span><div class="rowbody"><div class="listkey">恢复出厂</div><div class="listdesc">清空全部设置</div></div><span class="chev">›</span></div>
+      </div>
+      <div class="demo-nav"><span>首页</span><span class="selected">设置</span></div>
+    </div>
+    <div class="eap-preview" role="group" aria-label="第 2 页：维护模式页面示意">
+      <div class="demo-header"><span>‹ 返回</span><span class="demo-badge">界面示意</span></div>
+      <div class="panelHero">维护模式</div>
+      <div class="service-card">
+        <span class="service-enter">进入维护模式</span>
+        <div class="service-row highlight"><div class="rowbody"><div class="listkey">被封车辆</div><div class="listdesc warning">仅限已被封禁车辆 · 打开后才显示恢复项</div></div><span class="track" aria-hidden="true"></span></div>
+        <div class="service-row highlight"><div class="rowbody"><div class="listkey">TLSSC 恢复</div><div class="listdesc warning">覆盖封禁限制 · 0x331</div></div><span class="track" aria-hidden="true"></span></div>
+        <div class="service-row"><div class="rowbody"><div class="listkey">TLSSC 免重启</div><div class="listdesc">0x331 · 上电就把补丁帧铺上总线，车机不用再手动重启</div></div><span class="track" aria-hidden="true"></span></div>
+        <div class="service-row"><div class="rowbody"><div class="listkey">稀疏租约模式</div><div class="listdesc">120s 窗口 / 40 帧 / 200ms→2s→5s 递减 · 真帧免费续租</div></div><span class="track" aria-hidden="true"></span></div>
+        <div class="demo-status">0x331 发送 OK / FAIL　0 / 0<br>0x331 发送通道　已接通 · 0x331</div>
+      </div>
+      <div class="demo-nav"><span>首页</span><span class="selected">设置</span></div>
+    </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-prev" type="button" disabled>上一页</button>
+      <span class="carousel-position" aria-live="polite">1 / 2</span>
+      <button class="carousel-next" type="button">下一页</button>
+    </div>
+    <p class="eap-caption">以上为页面静态示意，具体选项以实际设备界面为准。</p>
+  </section>
   <section class="tip"><p><strong>温馨提示：</strong></p><p>模块安装与功能测试全部通过后，使用绝缘胶布或热缩管对整个模块进行全包覆处理，确保绝缘防护到位。</p><p>模块功耗仅0.5W，不用担心散热问题。</p></section>
-  <section><h2>安装模块</h2><div class="video-placeholder"><a href="https://admin.jlc-code.com/pages/review/index?context=od&amp;traceCode=4xmjn7m43g1w">视频未能离线保存，打开原页面观看</a></div></section>
-  <section><h2>软件使用</h2><div class="video-placeholder"><a href="https://admin.jlc-code.com/pages/review/index?context=od&amp;traceCode=4xmjn7m43g1w">视频未能离线保存，打开原页面观看</a></div></section>
-  <section><h2>固件下载工具</h2><p class="links"><a href="https://dl.espressif.com/public/flash_download_tool.zip">https://dl.espressif.com/public/flash_download_tool.zip</a></p></section>
-  <section><h2>固件</h2><p class="links"><a href="https://pan.quark.cn/s/bd5abaddfcf3">https://pan.quark.cn/s/bd5abaddfcf3</a></p></section>
+  <section><h2>安装模块</h2><button class="load-video" type="button" data-src="https://okki-shop.oss-accelerate.aliyuncs.com/category/391888/2384/65ea13bd63aaffbc011046898fdb7fda/quick-connect.mp4">▶ 点击加载并播放视频</button></section>
+  <section><h2>软件使用</h2><button class="load-video" type="button" data-src="https://okki-shop.oss-accelerate.aliyuncs.com/category/391888/2384/98352792c79ad74431aa8edda66fdd2b/app-use.mp4">▶ 点击加载并播放视频</button></section>
   <section class="legal"><p><strong>法律声明</strong></p><p>1. 产品性质明确本产品是<em>通用 ESP32-P4 开发板</em>，不是任何车企的官方、授权或关联产品；出厂不含针对特定车辆的固件</p><p>2. 允许用途学习、研发、封闭场地、经授权维修、非道路车辆开发</p><p>3. 禁止用途：非法改装、规避法规、破解安全或授权机制、危害行车安全、侵犯权利、非法用途、协助他人违法</p></section>
 </main>
+<dialog class="video-dialog" aria-label="视频播放">
+  <button class="video-close" type="button" aria-label="关闭视频">✕ 关闭</button>
+  <video controls playsinline></video>
+</dialog>
+<script>
+  const videoDialog = document.querySelector('.video-dialog');
+  const player = videoDialog.querySelector('video');
+  document.querySelectorAll('.load-video').forEach(function (button) {
+    button.addEventListener('click', function () {
+      player.src = this.dataset.src;
+      videoDialog.showModal();
+      player.play().catch(() => {});
+    });
+  });
+  videoDialog.querySelector('.video-close').addEventListener('click', () => videoDialog.close());
+  videoDialog.addEventListener('close', function () {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+  });
+
+  const carousel = document.querySelector('.eap-carousel');
+  const slides = Array.from(carousel.querySelectorAll('.eap-preview'));
+  const previous = document.querySelector('.carousel-prev');
+  const next = document.querySelector('.carousel-next');
+  const position = document.querySelector('.carousel-position');
+  function currentSlide() {
+    return Math.max(0, Math.min(slides.length - 1, Math.round(carousel.scrollLeft / (slides[0].offsetWidth + 16))));
+  }
+  function updateCarousel() {
+    const index = currentSlide();
+    position.textContent = (index + 1) + ' / ' + slides.length;
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+  }
+  function showSlide(index) {
+    carousel.scrollTo({ left: index * (slides[0].offsetWidth + 16), behavior: 'smooth' });
+  }
+  previous.addEventListener('click', () => showSlide(Math.max(0, currentSlide() - 1)));
+  next.addEventListener('click', () => showSlide(Math.min(slides.length - 1, currentSlide() + 1)));
+  carousel.addEventListener('scroll', updateCarousel, { passive: true });
+  carousel.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); previous.click(); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); next.click(); }
+  });
+</script>
 </body>
 </html>
