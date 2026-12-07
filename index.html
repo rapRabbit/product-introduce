@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>产品介绍</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #202d40; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+    main { max-width: 640px; margin: auto; min-height: 100vh; padding: 30px 30px 120px; background: #d7e7fb url('page-assets/c4bb169b3f06a9db.png') center top / cover fixed; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+    h1 { margin: 0 0 30px; text-align: center; font-size: 20px; }
+    h2 { margin: 48px 0 24px; font-size: 20px; text-align: center; }
+    p { margin: 0; white-space: pre-wrap; }
+    .intro { margin: 30px 0 40px; }
+    img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    .gallery img + img { margin-top: 14px; }
+    .tip { margin-top: 48px; }
+    .video-placeholder { display: flex; min-height: 210px; align-items: center; justify-content: center; padding: 20px; background: #171717; color: white; text-align: center; border-radius: 8px; }
+    .video-placeholder a { color: #fff; }
+    .links { margin: 30px 0 50px; }
+    .legal { margin-top: 55px; }
+    @media (max-width: 500px) { main { padding: 22px 18px 100px; font-size: 14px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>解锁特斯拉EAP</h1>
+  <img src="page-assets/a4e46ab8e9ac1f1b.jpg" alt="开发板图片">
+  <div class="intro"><p>本开发板主控采用‌ESP32-P4NRW32X‌（芯片版本为v3.x），搭载32MB PSRAM与32MB NOR Flash；硬件配置三路CAN收发器，集成CAN总线双路双向TVS/ESD保护阵列，同时自带12V/USB 5V电源自动切换电路，12V供电优先级更高，额外支持电源防反接、浪涌钳位防护。</p></div>
+  <section>
+    <p>1. 开发板P1接口与线束连接（装车）</p><br>
+    <p>脚　信号　　　接到　　　　X179插头</p>
+    <p>1　CAN1_L　　车辆线束　　PIN10 (BODY）L</p>
+    <p>2　CAN1_H　　车辆线束　　PIN9 (BODY）H</p>
+    <p>3　CAN2_L　　车辆线束　　PIN14（CHASSIS）L</p>
+    <p>4　CAN2_H　　车辆线束　　PIN13（CHASSIS）H</p>
+    <p>5　CAN3_L　　车辆线束　　PIN3（PARTY）L</p>
+    <p>6　CAN3_H　　车辆线束　　PIN2（PARTY）H</p>
+    <p>7　GND　　　车辆线束　　地</p>
+    <p>8　12V　　　车辆线束　　12V</p><br>
+    <p><strong>供电方式二选一：</strong></p>
+    <p><strong style="color:#e60000">(USB线要使用一端大口一端C口的)</strong></p>
+    <p>① 手套箱USB供电：用USB线连接开发板TYPE-C接口，接线端子的12V和GND引脚保持悬空不接。</p><br>
+    <p>② A柱插头供电：将A柱插头的12V电源线和GND线接入接线端子的12V和GND引脚，开发板TYPE-C接口不插任何线缆。</p><br>
+    <p>2. 上电使用</p>
+    <p>手机连接热点 P4-CAN-XXXX，默认密码 12345678；</p>
+    <p>打开网页 http://192.168.4.1；</p>
+    <p>Settings 里选车型 Profile（Model 3 / Y / YL），按需开启功能；</p>
+    <p>修改后 Save &amp; Reboot；</p>
+  </section>
+  <section><h2>连接端子说明</h2><img src="page-assets/f45b607564f17c53.png" alt="连接端子说明"></section>
+  <section><h2>接好线束</h2><img src="page-assets/d614017c103f73c7.jpg" alt="接好线束"></section>
+  <section><h2>快接端子使用</h2><div class="video-placeholder"><a href="https://admin.jlc-code.com/pages/review/index?context=od&amp;traceCode=4xmjn7m43g1w">视频未能离线保存，打开原页面观看</a></div></section>
+  <section class="gallery"><h2>EAP启用方法</h2><img src="page-assets/4951ea08778950c6.jpg" alt="EAP启用方法，图片一"><img src="page-assets/0982c8ca316bd4e5.jpg" alt="EAP启用方法，图片二"></section>
+  <section class="tip"><p><strong>温馨提示：</strong></p><p>模块安装与功能测试全部通过后，使用绝缘胶布或热缩管对整个模块进行全包覆处理，确保绝缘防护到位。</p><p>模块功耗仅0.5W，不用担心散热问题。</p></section>
+  <section><h2>安装模块</h2><div class="video-placeholder"><a href="https://admin.jlc-code.com/pages/review/index?context=od&amp;traceCode=4xmjn7m43g1w">视频未能离线保存，打开原页面观看</a></div></section>
+  <section><h2>软件使用</h2><div class="video-placeholder"><a href="https://admin.jlc-code.com/pages/review/index?context=od&amp;traceCode=4xmjn7m43g1w">视频未能离线保存，打开原页面观看</a></div></section>
+  <section><h2>固件下载工具</h2><p class="links"><a href="https://dl.espressif.com/public/flash_download_tool.zip">https://dl.espressif.com/public/flash_download_tool.zip</a></p></section>
+  <section><h2>固件</h2><p class="links"><a href="https://pan.quark.cn/s/bd5abaddfcf3">https://pan.quark.cn/s/bd5abaddfcf3</a></p></section>
+  <section class="legal"><p><strong>法律声明</strong></p><p>1. 产品性质明确本产品是<em>通用 ESP32-P4 开发板</em>，不是任何车企的官方、授权或关联产品；出厂不含针对特定车辆的固件</p><p>2. 允许用途学习、研发、封闭场地、经授权维修、非道路车辆开发</p><p>3. 禁止用途：非法改装、规避法规、破解安全或授权机制、危害行车安全、侵犯权利、非法用途、协助他人违法</p></section>
+</main>
+</body>
+</html>
